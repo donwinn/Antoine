@@ -1,0 +1,9 @@
+/* 
+  InfoPlist.strings (Chinese, Simplified)
+  Antoine
+
+  Simplified Chinese localization.
+  
+*/
+
+NSLocationAlwaysAndWhenInUseUsageDescription = "为了能在后台运行，请将 Antoine 的定位服务授权为「始终」或「使用 App 期间」。";
