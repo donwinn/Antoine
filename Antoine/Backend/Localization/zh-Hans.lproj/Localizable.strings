@@ -23,14 +23,12 @@
 "Filter by Process Name" = "按进程名称过滤";
 "Filter by Category" = "按类别过滤";
 "Filter by Subsystem" = "按子系统过滤";
-"Filter by Sender" = "按发送者(Sender)过滤";
 
 /* Entry Filter View Controller (UITextView Placeholders) */
 "Message text filter.." = "在此输入要过滤的消息文本...";
 "Subsystem filter.." = "在此输入要过滤的子系统...";
 "Category filter.." = "在此输入要过滤的类别...";
 "Process name filter.." = "在此输入要过滤的进程名称...";
-"Sender filter.." = "发送者筛选器...";
 
 /* Entry Filter View Controller (Other) */
 "Apply" = "应用";
