@@ -2,7 +2,7 @@
 //  Foundation.swift
 //  Antoine
 //
-//  Created by Serena on 18/01/2023.
+//  Changed by donwin on 11/12/2026.
 //
 
 import Foundation
@@ -29,12 +29,12 @@ extension URL: ExpressibleByStringLiteral {
 
 extension Bundle {
     static func makeLocalizationBundle(preferredLanguageCode: String? = Preferences.preferredLanguageCode) -> Bundle {
-        if let preferredLangCode = preferredLanguageCode,
-           let bundle = Bundle(path: Bundle.main.path(forResource: preferredLangCode, ofType: "lproj")!) {
-            return bundle
+        guard let code = preferredLanguageCode,
+        let path = Bundle.main.path(forResource: code, ofType: "lproj"),
+        let bundle = Bundle(path: path) else {
+           return Bundle.main
         }
-        
-        return Bundle.main
+        return bundle
     }
     
     // MAKE SURE TO UPDATE THIS WHENEVER `Preferences.preferredLanguageCode` IS CHANGED!!
