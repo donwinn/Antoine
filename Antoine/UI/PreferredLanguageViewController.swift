@@ -2,7 +2,7 @@
 //  PreferredLanguageViewController.swift
 //  Antoine
 //
-//  Created by Serena on 24/02/2023.
+//  Changed by donwinn on 11/12/2026.
 // 
 
 import UIKit
@@ -76,7 +76,14 @@ class PreferredLanguageViewController: UITableViewController {
             Bundle.preferredLocalizationBundle = .makeLocalizationBundle()
             tableView.deleteSections([1], with: .fade)
         } else {
-            Preferences.preferredLanguageCode = Locale.current.languageCode
+            let preferredLang = Locale.preferredLanguages.first ?? "en"
+            if preferredLang.hasPrefix("zh-Hans") && Bundle.main.path(forResource: "zh-Hans", ofType: "lproj") != nil {
+                Preferences.preferredLanguageCode = "zh-Hans"
+            } else if preferredLang.hasPrefix("zh-Hant") && Bundle.main.path(forResource: "zh-Hant", ofType: "lproj") != nil {
+                Preferences.preferredLanguageCode = "zh-Hant"
+            } else {
+                Preferences.preferredLanguageCode = String(preferredLang.prefix(2))
+            }
             tableView.insertSections([1], with: .fade)
         }
     }
