@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -18,32 +19,33 @@ on:
 jobs:
   build:
     name: Build
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         
       - name: Install needed tools
         run: |
           brew install ldid dpkg
           
-      - name: Select Xcode version (14.0)
+      - name: Select Xcode version (16.4)
         run: |
-          sudo xcode-select --switch /Applications/Xcode_14.0.app
+          sudo xcode-select --switch /Applications/Xcode_16.4.app
+          xcodebuild -version
           
       - name: Build & Sign Application
         run: |
           make
           
       - name: Upload TrollStore .tipa
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: AntoineTrollstore.tipa
-          path: ${{ github.workspace }}/build/AntoineTrollstore.tipa
+          path: ${{ github.workspace }}/build/AntoineTrollStore.tipa
           
       - name: Upload deb for Jailbroken devices
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Antoine
           path: ${{ github.workspace }}/build/Antoine.deb
