@@ -2,7 +2,7 @@
 //  EntryFilterViewController.swift
 //  Antoine
 //
-//  Created by Serena on 09/12/2022
+//  Changed by donwinn on 11/12/2026
 //
 //  WARNING: Ugly, disastrous code ahead.
 //  Seriously, this is the worst file in the entire project.
@@ -436,7 +436,7 @@ extension EntryFilterViewController {
         textView.tag = type.rawValue
         textView.delegate = self
         textView.autocorrectionType = .no
-        textView.textContainerInset = .zero
+        textView.textContainerInset = UIEdgeInsets(top: 10, left: 0, bottom: 10, right: 0)
         textView.setContentCompressionResistancePriority(.required, for: .vertical)
         textView.font = .monospacedSystemFont(ofSize: 15, weight: .medium)
         textView.inputAccessoryView = _makeToolbar(for: textView)
@@ -506,7 +506,7 @@ extension EntryFilterViewController {
         let bottomAnchorConstraint = cell
             .contentView
             .layoutMarginsGuide
-            .bottomAnchor.constraint(equalToSystemSpacingBelow: textView.lastBaselineAnchor, multiplier: 1)
+            .bottomAnchor.constraint(equalTo: textView.bottomAnchor)
         
         NSLayoutConstraint.activate([
             textView.leadingAnchor.constraint(equalTo: cell.contentView.layoutMarginsGuide.leadingAnchor),
