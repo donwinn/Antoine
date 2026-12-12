@@ -2,7 +2,7 @@
 //  Preferences.swift
 //  Antoine
 //
-//  Created by Serena on 10/12/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import Foundation
@@ -28,6 +28,9 @@ enum Preferences {
     
     @Storage(key: "ShowPrivateData", defaultValue: true)
     static var showPrivateData: Bool
+
+	@Storage(key: "CaseSensitiveFiltering", defaultValue: false)
+	static var caseSensitiveFiltering: Bool
     
     @CodableStorage(key: "EntryFilter", defaultValue: nil)
     static var entryFilter: EntryFilter?
