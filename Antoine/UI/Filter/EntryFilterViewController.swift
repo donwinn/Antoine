@@ -229,6 +229,7 @@ private extension EntryFilterViewController {
         let filterByPID = __makeIsEnabledItemWithSwitch(
             name: .localized("Filter by Process ID"),
             id: "FilterByProcessIDEnabled") { uiSwitch in
+                uiSwitch.isOn = filter?.pid != nil
                 uiSwitch.addAction(for: .valueChanged) { [unowned self] in
                     sectionToggleClicked(uiSwitch: uiSwitch,
                                          section: .processID,
