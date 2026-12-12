@@ -23,6 +23,7 @@
 "Filter by Process Name" = "按进程名称过滤";
 "Filter by Category" = "按类别过滤";
 "Filter by Subsystem" = "按子系统过滤";
+"Case Sensitive Filtering" = "区分大小写过滤";
 
 /* Entry Filter View Controller (UITextView Placeholders) */
 "Message text filter.." = "在此输入要过滤的消息文本...";
