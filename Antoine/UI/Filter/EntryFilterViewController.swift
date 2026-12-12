@@ -2,7 +2,7 @@
 //  EntryFilterViewController.swift
 //  Antoine
 //
-//  Changed by donwinn on 11/12/2026
+//  Changed by donwinn on 12/12/2026
 //
 //  WARNING: Ugly, disastrous code ahead.
 //  Seriously, this is the worst file in the entire project.
@@ -465,7 +465,9 @@ extension EntryFilterViewController {
     }
     
     private func _makeToolbar(for responder: UIResponder) -> UIToolbar {
-        let toolbar = UIToolbar()
+        let toolbar = UIToolbar(frame: CGRect(x: 0, y: 0,
+                                width: UIScreen.main.bounds.width,
+                                height: 44))
         let doneButton = UIButton()
         doneButton.setTitleColor(view.tintColor, for: .normal)
         doneButton.setTitle("Done", for: .normal)
