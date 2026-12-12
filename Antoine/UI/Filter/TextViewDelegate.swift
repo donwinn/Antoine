@@ -2,7 +2,7 @@
 //  TextViewDelegate.swift
 //  Antoine
 //
-//  Created by Serena on 15/12/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import UIKit
@@ -11,6 +11,7 @@ extension EntryFilterViewController: UITextViewDelegate {
     enum TextViewType: Int {
         case message = 1 // 0 is the default of -[UIView tag], so we start with 1
         case process
+        case sender
         case category
         case subsystem
         
@@ -20,6 +21,8 @@ extension EntryFilterViewController: UITextViewDelegate {
                 return .localized("Message text filter..")
             case .process:
                 return .localized("Process name filter..")
+            case .sender:
+                return .localized("Sender filter..")
             case .category:
                 return .localized("Category filter..")
             case .subsystem:
@@ -40,6 +43,8 @@ extension EntryFilterViewController: UITextViewDelegate {
             switch type {
             case .process:
                 sectionToScrollTo = .processName
+            case .sender:
+                sectionToScrollTo = .sender
             case .message:
                 sectionToScrollTo = .message
             case .category:
@@ -59,20 +64,19 @@ extension EntryFilterViewController: UITextViewDelegate {
         
         switch type {
         case .message:
-            let newFilter = TextFilter(text: textView.text,
-                                       mode: filter?.messageTextFilter?.mode ?? .contains)
+            let newFilter = TextFilter(text: textView.text, mode: filter?.messageTextFilter?.mode ?? .contains)
             filter?.messageTextFilter = newFilter
         case .process:
-            let newFilter = TextFilter(text: textView.text,
-                                       mode: filter?.processFilter?.mode ?? .contains)
+            let newFilter = TextFilter(text: textView.text, mode: filter?.processFilter?.mode ?? .contains)
             filter?.processFilter = newFilter
+        case .sender:
+            let newFilter = TextFilter(text: textView.text, mode: filter?.senderFilter?.mode ?? .contains)
+            filter?.senderFilter = newFilter
         case .category:
-            let newFilter = TextFilter(text: textView.text,
-                                       mode: filter?.categoryFilter?.mode ?? .contains)
+            let newFilter = TextFilter(text: textView.text, mode: filter?.categoryFilter?.mode ?? .contains)
             filter?.categoryFilter = newFilter
         case .subsystem:
-            let newFilter = TextFilter(text: textView.text,
-                                       mode: filter?.subsystemFilter?.mode ?? .contains)
+            let newFilter = TextFilter(text: textView.text, mode: filter?.subsystemFilter?.mode ?? .contains)
             filter?.subsystemFilter = newFilter
         }
         
