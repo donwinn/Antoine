@@ -143,6 +143,10 @@ extension EntryFilterViewController {
         if filter?.processFilter != nil {
             sectionsAndItemsToAdd.append((.processName,  makeProcessNameFilterSectionItems()))
         }
+
+        if filter?.senderFilter != nil {
+            sectionsAndItemsToAdd.append((.sender, makeSenderFilterSectionItems()))
+        }
         
         if filter?.categoryFilter != nil {
             sectionsAndItemsToAdd.append((.category, makeCategorySectionItems()))
@@ -281,6 +285,19 @@ private extension EntryFilterViewController {
                                          sectionRebuilder: makeSubsystemSectionItems)
                 }
             }
+
+        let filterBySender = __makeIsEnabledItemWithSwitch(
+            name: .localized("Filter by Sender"),
+            id: "FilterBySenderEnabled") { [unowned self] uiSwitch in
+                uiSwitch.isOn = filter?.senderFilter != nil
+                uiSwitch.addAction(for: .valueChanged) { [unowned self] in
+                    sectionToggleClicked(uiSwitch: uiSwitch,
+                                         section: .sender,
+                                         writablePath: \.senderFilter,
+                                         newPropertyBuilder: TextFilter.empty,
+                                         sectionRebuilder: makeSenderFilterSectionItems)
+                }
+            }
         
         let caseSensitiveItem = __makeIsEnabledItemWithSwitch(
             name: .localized("Case Sensitive Filtering"),
@@ -291,7 +308,7 @@ private extension EntryFilterViewController {
                 }
             }
         
-        return [filterByMessage, filterByProcessName, filterByCategory, filterBySubsystem, filterByPID, caseSensitiveItem]
+        return [filterByMessage, filterByProcessName, filterBySender, filterByCategory, filterBySubsystem, filterByPID, caseSensitiveItem]
     }
     
     // makes the items under the "Message" section
@@ -385,6 +402,21 @@ private extension EntryFilterViewController {
             newModeSelected(section: .processName,
                             sectionRebuilder: makeProcessNameFilterSectionItems,
                             writableKeyPath: \.processFilter,
+                            newItem: newFilter)
+        }
+    }
+    
+    func makeSenderFilterSectionItems() -> [Item] {
+        guard let senderFilter = filter?.senderFilter else {
+            return []
+        }
+        
+        return makeTextViewAndModeSection(textView: _makeGenericTextView(for: .sender, text: senderFilter.text), toEdit: senderFilter) { [unowned self] newMode in
+            let newFilter = TextFilter(text: filter?.senderFilter?.text ?? "", mode: newMode)
+            
+            newModeSelected(section: .sender,
+                            sectionRebuilder: makeSenderFilterSectionItems,
+                            writableKeyPath: \.senderFilter,
                             newItem: newFilter)
         }
     }
