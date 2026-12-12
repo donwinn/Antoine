@@ -56,11 +56,10 @@ struct MessageEvent: Hashable, CustomStringConvertible {
     
     static func == (lhs: MessageEvent, rhs: MessageEvent) -> Bool {
         // TODO: - This is probably bad but it works /shrug
-        return lhs.displayText == rhs.displayText && lhs.rawValue == rhs.rawValue
+        return lhs.rawValue == rhs.rawValue
     }
     
     func hash(into hasher: inout Hasher) {
-        hasher.combine(displayText)
         hasher.combine(rawValue)
     }
 }
