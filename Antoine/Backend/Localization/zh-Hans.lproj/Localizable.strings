@@ -126,6 +126,7 @@
 "Include Debug Messages" = "包含调试(Debug)消息";
 "Include Info Messages" = "包含信息(Info)消息";
 "Precise Timestamps" = "精确的时间戳";
+"Show Private data in most Logs (gets rid of <private>)" = "显示私有数据(移除<私密>)";
 
 /* PreferredLanguageViewController */
 "Language" = "语言";
