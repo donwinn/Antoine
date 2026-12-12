@@ -2,7 +2,7 @@
 //  MessageEvent.swift
 //  Antoine
 //
-//  Created by Serena on 25/11/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import UIKit
@@ -71,19 +71,19 @@ extension MessageEvent: CaseIterable {
                                         codableColor: .defaultMessageEvent,
                                         rawValue: 0x00)
     
-    static var debug =     MessageEvent(displayText: .localized("Debug"),
+    static var info =     MessageEvent(displayText: .localized("Info"),
                                         codableColor: .debugMessageEvent,
                                         rawValue: 0x01)
     
-    static var info =      MessageEvent(displayText: .localized("Info"),
+    static var debug =      MessageEvent(displayText: .localized("Debug"),
                                         codableColor: .infoMessageEvent,
                                         rawValue: 0x2)
     
-    static var fault =     MessageEvent(displayText: .localized("Fault"),
+    static var error =     MessageEvent(displayText: .localized("Error"),
                                         codableColor: .faultMessageEvent,
                                         rawValue: 0x10)
     
-    static var error =     MessageEvent(displayText: .localized("Error"),
+    static var fault =     MessageEvent(displayText: .localized("Fault"),
                                         codableColor: .errorMessageEvent,
                                         rawValue: 0x11)
     /// `allCases` can be a ``let`` constant initialized once
