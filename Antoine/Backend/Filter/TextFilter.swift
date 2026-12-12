@@ -41,6 +41,12 @@ struct TextFilter: Codable, Hashable {
         // which we want to avoid, for performance reasons
         
         // (not wanting the switch to happen *every time* a entry passes when a filter is active)
+		let options: () -> String.CompareOptions = {
+		    if Preferences.caseSensitiveFiltering {
+		        return []
+		    }
+		    return [.caseInsensitive]
+		}
         switch mode {
         case .equalTo:
             comparor = { other in text.compare(other, options: options()) == .orderedSame }
