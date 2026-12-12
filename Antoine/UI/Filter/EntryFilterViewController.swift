@@ -280,7 +280,16 @@ private extension EntryFilterViewController {
                 }
             }
         
-        return [filterByMessage, filterByProcessName, filterByCategory, filterBySubsystem, filterByPID]
+        let caseSensitiveItem = __makeIsEnabledItemWithSwitch(
+            name: .localized("Case Sensitive Filtering"),
+            id: "CaseSensitiveFiltering") { uiSwitch in
+                uiSwitch.isOn = Preferences.caseSensitiveFiltering
+                uiSwitch.addAction(for: .valueChanged) {
+                    Preferences.caseSensitiveFiltering = uiSwitch.isOn
+                }
+            }
+        
+        return [filterByMessage, filterByProcessName, filterByCategory, filterBySubsystem, filterByPID, caseSensitiveItem]
     }
     
     // makes the items under the "Message" section
