@@ -2,7 +2,7 @@
 //  TextComparisonMode.swift
 //  Antoine
 //
-//  Created by Serena on 10/12/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import Foundation
@@ -43,28 +43,19 @@ struct TextFilter: Codable, Hashable {
         // (not wanting the switch to happen *every time* a entry passes when a filter is active)
         switch mode {
         case .equalTo:
-            comparor = { other in
-                return text == other
-            }
+            comparor = { other in text.compare(other, options: options()) == .orderedSame }
         case .notEqualTo:
-            comparor = { other in
-                return text != other
-            }
+            comparor = { other in text.compare(other, options: options()) != .orderedSame }
         case .contains:
-            comparor = { other in
-                return other.contains(text)
-            }
+            comparor = { other in other.range(of: text, options: options()) != nil }
         case .doesntContain:
-            comparor = { other in
-                return !other.contains(text)
-            }
+            comparor = { other in other.range(of: text, options: options()) == nil }
         case .startsWith:
-            comparor = { other in
-                return other.starts(with: text)
-            }
+            comparor = { other in other.range(of: text, options: options().union(.anchored)) != nil }
         case .endsWith:
             comparor = { other in
-                return other.hasSuffix(text)
+				guard let r = other.range(of: text, options: options().union(.backwards)) else { return false }
+                return r.upperBound == other.endIndex
             }
         }
     }
