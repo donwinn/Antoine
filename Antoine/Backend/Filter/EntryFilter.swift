@@ -2,7 +2,7 @@
 //  EntryFilter.swift
 //  Antoine
 //
-//  Created by Serena on 09/12/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import Foundation
@@ -12,6 +12,7 @@ import Foundation
 struct EntryFilter: Codable, Hashable {
     public var messageTextFilter: TextFilter?
     public var processFilter: TextFilter?
+	public var senderFilter: TextFilter?
     public var subsystemFilter: TextFilter?
     public var categoryFilter: TextFilter?
     public var pid: pid_t?
@@ -29,12 +30,14 @@ struct EntryFilter: Codable, Hashable {
     
     init(messageTextFilter: TextFilter? = nil,
          processFilter: TextFilter? = nil,
+		 senderFilter: TextFilter? = nil,
          subsystemFilter: TextFilter? = nil,
          categoryFilter: TextFilter? = nil,
          pid: pid_t? = nil) {
         
         self.messageTextFilter = messageTextFilter
         self.processFilter = processFilter
+		self.senderFilter = senderFilter
         self.subsystemFilter = subsystemFilter
         self.categoryFilter = categoryFilter
         self.pid = pid
@@ -48,6 +51,7 @@ struct EntryFilter: Codable, Hashable {
         && (subsystemFilter?.matches(entry.subsystem) ?? true)
         && (categoryFilter?.matches(entry.category) ?? true)
         && (processFilter?.matches(entry.process) ?? true)
+		&& (senderFilter?.matches(entry.sender) ?? true)
         && _acceptedTypesInternal.contains(entry.messageType)
         && isPidEqualTo(entry.processID)
     }
