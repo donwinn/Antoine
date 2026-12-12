@@ -38,7 +38,7 @@ jobs:
         run: |
           make
           
-      - name: Upload TrollStore .tipa
+      - name: Upload TrollStore.tipa
         uses: actions/upload-artifact@v6
         with:
           name: AntoineTrollstore.tipa
@@ -47,5 +47,5 @@ jobs:
       - name: Upload deb for Jailbroken devices
         uses: actions/upload-artifact@v6
         with:
-          name: Antoine
+          name: Antoine.deb
           path: ${{ github.workspace }}/build/Antoine.deb
