@@ -1,5 +1,59 @@
 workflows:
-    sample-workflow:
-        name: Codemagic Sample Workflow
-        max_build_duration: 120
-        instance_type: mac_mini_m2
+  antoine-ios:
+    name: Antoine (iOS arm64)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    environment:
+      # 与 .github/workflows/build.yml 保持一致：Xcode 16.4
+      xcode: "16.4"
+      vars:
+        # Makefile 里用 $(TMPDIR)/antoine-build 作为 derivedDataPath，
+        # 这里显式给个兜底值，避免环境里 TMPDIR 为空导致产物路径变成 /antoine-build。
+        TMPDIR: /tmp
+
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+
+    scripts:
+      - name: Show toolchain versions
+        script: |
+          set -e
+          xcodebuild -version
+          sw_vers
+          uname -m
+          echo "TMPDIR=$TMPDIR"
+
+      - name: Install ldid and dpkg
+        script: |
+          set -e
+          # ldid 用于给 app 二进制签名（TrollStore 需要），
+          # dpkg 提供 dpkg-deb 用来打 deb 包。Codemagic 的 macOS 实例一般已预装 Homebrew。
+          brew update --quiet || true
+          brew install ldid dpkg || brew upgrade ldid dpkg || true
+          which ldid
+          which dpkg-deb
+
+      - name: Build, sign and package
+        script: |
+          set -e
+          # 直接调用仓库 Makefile，避免与原作者构建流程产生分歧。
+          # Makefile 内部会依次完成：xcodebuild -> ldid 签名 -> 组 Payload -> zip 出 tipa -> dpkg-deb 出 deb。
+          make
+
+      - name: Verify artifacts
+        script: |
+          set -e
+          ls -lh build/
+          test -f build/AntoineTrollStore.tipa
+          test -f build/Antoine.deb
+
+    artifacts:
+      - build/AntoineTrollStore.tipa
+      - build/Antoine.deb
