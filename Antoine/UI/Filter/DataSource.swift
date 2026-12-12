@@ -2,7 +2,7 @@
 //  EntryFilterControllerDataSource.swift
 //  Antoine
 //
-//  Created by Serena on 10/12/2022
+//  Changed by donwinn on 12/12/2026
 //
 
 import UIKit
@@ -15,6 +15,7 @@ extension EntryFilterViewController {
         case message // filter by message text
         case processID // filter by processID
         case processName // filter by process name
+        case sender // filter by sender (sender image / binary name)
         case subsystem // filter by subsystem
         case category // filter by category
         case allowedTypes // filter by allowed types (debug, error, fault, etc)
@@ -29,6 +30,8 @@ extension EntryFilterViewController {
                 return .localized("Process ID")
             case .processName:
                 return .localized("Process Name")
+            case .sender:
+                return .localized("Sender")
             case .category:
                 return .localized("Category")
             case .subsystem:
