@@ -99,6 +99,7 @@ class EntryFilterViewController: UIViewController {
     }
     
     @objc func dismissAction() {
+        view.endEditing(true)
         dismiss(animated: true)
     }
 }
